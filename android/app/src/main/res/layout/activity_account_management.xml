@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.LinearLayout android:orientation="vertical" android:background="?attr/colorSurface" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <xime.ui.layout.ReflectLayout android:id="@+id/sineReflectEngine" android:layout_width="match_parent" android:layout_height="match_parent" app:xoerisIsReloadUI="false" app:xoerisOrientation="vertical">
+        <xime.ui.layout.LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <!-- Header -->
+            <xime.ui.layout.LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="24dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <xime.ui.view.ImageView android:id="@+id/btn_back" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_arrow_back" android:layout_marginEnd="16dp" app:tint="?attr/colorOnSurface" />
+                <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceTitleLarge" android:textColor="?attr/colorOnSurface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Manage Account" />
+            </xime.ui.layout.LinearLayout>
+            
+            <xime.ui.layout.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.0" android:fillViewport="true">
+                <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="24dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    
+                    <xime.ui.view.TextView android:id="@+id/text_subtitle" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp" android:text="Update your credentials. You will need to verify your current email to apply these changes." />
+
+                    <xime.ui.view.TextView android:id="@+id/text_account_info" android:visibility="gone" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="?attr/colorOnSurface" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp" android:text="" />
+                    
+                    <xime.ui.view.TextView android:id="@+id/label_username" android:textAppearance="?attr/textAppearanceTitleSmall" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="New Username (Optional)" />
+                    <xime.ui.layout.CardLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="16dp" app:xoerisElevation="0dp" app:xoerisStrokeColor="?attr/colorOutline" app:xoerisStrokeWidth="1dp">
+                        <EditText android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="?attr/colorOnSurface" android:id="@+id/input_username" android:background="@android:color/transparent" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Leave blank to keep current" android:inputType="textVisiblePassword" />
+                    </xime.ui.layout.CardLayout>
+                    
+                    <xime.ui.view.TextView android:id="@+id/label_email" android:textAppearance="?attr/textAppearanceTitleSmall" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="New E-Mail (Optional)" />
+                    <xime.ui.layout.CardLayout android:id="@+id/card_email" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="16dp" app:xoerisElevation="0dp" app:xoerisStrokeColor="?attr/colorOutline" app:xoerisStrokeWidth="1dp">
+                        <EditText android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="?attr/colorOnSurface" android:id="@+id/input_email" android:background="@android:color/transparent" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Leave blank to keep current" android:inputType="textEmailAddress" />
+                    </xime.ui.layout.CardLayout>
+
+                    <xime.ui.view.TextView android:id="@+id/text_google_note" android:visibility="gone" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:text="Your email is managed by your Google account and can't be changed here. To use a different email, log out and sign in with another Google account." />
+                    
+                    <xime.ui.view.TextView android:id="@+id/label_password" android:textAppearance="?attr/textAppearanceTitleSmall" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="New Password (Optional)" />
+                    <xime.ui.layout.CardLayout android:id="@+id/card_password" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="32dp" app:xoerisCornerRadius="16dp" app:xoerisElevation="0dp" app:xoerisStrokeColor="?attr/colorOutline" app:xoerisStrokeWidth="1dp">
+                        <EditText android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="?attr/colorOnSurface" android:id="@+id/input_password" android:background="@android:color/transparent" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Leave blank to keep current" android:inputType="textPassword" />
+                    </xime.ui.layout.CardLayout>
+                    
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btn_save" android:backgroundTint="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginBottom="16dp" android:text="Save Changes" android:textColor="?attr/colorOnPrimary" />
+                    <ProgressBar android:id="@+id/progress_save" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btn_logout" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:layout_marginBottom="16dp" android:text="Log Out" android:textColor="#FF5252" app:strokeColor="#FF5252" />
+                </xime.ui.layout.LinearLayout>
+            </xime.ui.layout.NestedScrollView>
+        </xime.ui.layout.LinearLayout>
+    </xime.ui.layout.ReflectLayout>
+</xime.ui.layout.LinearLayout>

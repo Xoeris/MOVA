@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="miniPlayer" type="id" />
+    <item name="chipAll" type="id" />
+    <item name="chipMusic" type="id" />
+    <item name="chipPlaylists" type="id" />
+    <item name="chipTracks" type="id" />
+    <item name="chipArtists" type="id" />
+    <item name="chipAlbums" type="id" />
+    <item name="chipLangAll" type="id" />
+    <item name="languageFilterChipGroup" type="id" />
+    <item name="btnPlayAll" type="id" />
+    <item name="btnShuffle" type="id" />
+    <item name="trackCountText" type="id" />
+    <item name="selectAllButton" type="id" />
+    <item name="clearSelectionButton" type="id" />
+    <item name="settings_fragment_container" type="id" />
+</resources>
+

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ==========================================================
+         MOVA semantic palette — NIGHT overrides.
+         Every name declared here must also exist in values/colors.xml
+         so the two palettes stay in sync.
+         ========================================================== -->
+    <color name="mova_primary">#ff38bdf8</color>
+    <color name="mova_accent">@color/mova_primary</color>
+    <color name="mova_on_primary">#ff082f49</color>
+    <color name="mova_background">#0F0F0F</color>
+    <color name="mova_surface">#0F0F0F</color>
+    <color name="mova_card">#1C1C1E</color>
+    <color name="mova_card_high">#2C2C2E</color>
+    <color name="mova_text_primary">#FFFFFF</color>
+    <color name="mova_text_secondary">#B3B3B3</color>
+    <color name="mova_text_tertiary">#AEAEB2</color>
+    <color name="mova_text_disabled">#8E8E93</color>
+    <color name="mova_accent_secondary">#38BDF8</color>
+    <color name="mova_track_surface">#20FFFFFF</color>
+    <color name="mova_outline">#43474E</color>
+    <color name="mova_divider">#2C2C2E</color>
+    <color name="mova_glass_tint">#251C1C1E</color>
+    <color name="mova_glass_tint_strong">#D9141418</color>
+    <color name="mova_glass_border">#30FFFFFF</color>
+    <color name="mova_scrim">#99000000</color>
+
+    <!-- Compatibility aliases for Musify styles -->
+    <color name="musify_background">#0F0F0F</color>
+    <color name="musify_surface">#0F0F0F</color>
+    <color name="musify_card">#1A1A1A</color>
+    <color name="musify_text_primary">#FFFFFF</color>
+    <color name="musify_text_secondary">#B3B3B3</color>
+</resources>

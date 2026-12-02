@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <FrameLayout
+        android:id="@+id/contentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <xime.ui.menu.HeaderMenu
+        android:id="@+id/headerMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:elevation="0dp"
+        app:xoerisBlurRadius="50"
+        app:xoerisBlurType="glass"
+        app:xoerisBottomLeftCornerRadius="30dp"
+        app:xoerisBottomRightCornerRadius="30dp"
+        app:xoerisCornerRadius="30dp"
+        app:xoerisTopLeftCornerRadius="0dp"
+        app:xoerisTopRightCornerRadius="0dp">
+        <xime.ui.common.IconButton
+            android:id="@+id/navExitButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Exit App"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_exit"
+            app:tint="?attr/colorOnSurface" />
+    </xime.ui.menu.HeaderMenu>
+
+    <xime.ui.menu.SideHeaderMenu
+        android:id="@+id/sideHeaderMenu"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:contentDescription="Account profile"
+        android:elevation="2dp"
+        app:xoerisSideHeaderIcon="@drawable/ic_person"
+        app:xoerisSideHeaderIconPadding="4dp"
+        app:xoerisSideHeaderSide="right" />
+
+    <xime.ui.layout.LinearLayout
+        android:id="@+id/staticBottomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical">
+
+        <xime.ui.menu.FooterMenu
+            android:id="@+id/footerMenu"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            app:xoerisBlurRadius="50"
+            app:xoerisBlurType="glass"
+            app:xoerisBottomLeftCornerRadius="32dp"
+            app:xoerisBottomRightCornerRadius="32dp"
+            app:xoerisCornerRadius="30dp"
+            app:xoerisIconSize="32dp"
+            app:xoerisMenu="@menu/mova_footer_menu"
+            app:xoerisTopLeftCornerRadius="32dp"
+            app:xoerisTopRightCornerRadius="32dp" />
+    </xime.ui.layout.LinearLayout>
+</xime.ui.layout.RelativeLayout>
+

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <xime.ui.layout.LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <xime.ui.view.PictureView
+            android:id="@+id/splash_logo"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:src="@mipmap/ic_launcher"
+            android:layout_marginBottom="16dp"/>
+
+        <xime.ui.view.TextView
+            android:id="@+id/splash_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mova"
+            android:textColor="#38BDF8"
+            android:textSize="32sp"
+            android:textStyle="bold"/>
+
+        <xime.ui.view.TextView
+            android:id="@+id/splash_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SMART TASK &amp; FOCUS ENGINE"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"/>
+    </xime.ui.layout.LinearLayout>
+
+    <xime.ui.layout.LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="48dp">
+
+        <xime.ui.view.TextView
+            android:id="@+id/splash_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/initializing"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp"/>
+
+        <xime.ui.bar.LinearProgressBar
+            android:id="@+id/splash_indicator"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            app:xoerisProgress="0"
+            app:xoerisProgressHeight="12dp"
+            app:xoerisProgressStyle="style2"
+            app:xoerisProgressColor="#38BDF8" />
+    </xime.ui.layout.LinearLayout>
+
+</xime.ui.layout.RelativeLayout>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.LinearLayout android:orientation="vertical" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <xime.ui.layout.ReflectLayout android:id="@+id/sineReflectEngine" android:layout_width="match_parent" android:layout_height="match_parent" app:xoerisIsReloadUI="false" app:xoerisOrientation="vertical">
+        <xime.ui.layout.NestedScrollView android:id="@+id/nestedScrollView" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+            <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <xime.ui.layout.CardLayout android:id="@+id/card_account_management" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="30dp" app:xoerisElevation="0dp">
+                    <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="Account Management" />
+                        <xime.ui.layout.LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <xime.ui.layout.LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                                <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="?attr/colorOnSurface" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Manage Account Details" />
+                                <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Update your username, email, and password" />
+                            </xime.ui.layout.LinearLayout>
+                            <xime.ui.view.ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_arrow_forward" app:tint="?attr/colorOnSurfaceVariant" />
+                        </xime.ui.layout.LinearLayout>
+                    </xime.ui.layout.LinearLayout>
+                </xime.ui.layout.CardLayout>
+                <xime.ui.layout.CardLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="30dp" app:xoerisElevation="0dp">
+                    <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/general_adjustments" />
+                        <xime.ui.layout.LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <xime.ui.layout.LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                                <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="?attr/colorOnSurface" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/haptic_feedback" />
+                                <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/enable_tactile_vibrations_for_actions" />
+                            </xime.ui.layout.LinearLayout>
+                            <xime.ui.common.Switch android:id="@+id/switch_haptic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+                        </xime.ui.layout.LinearLayout>
+                    </xime.ui.layout.LinearLayout>
+                </xime.ui.layout.CardLayout>
+                <xime.ui.layout.CardLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="30dp" app:xoerisElevation="0dp">
+                    <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/mood_tracking" />
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodyLarge" android:textColor="?attr/colorOnSurface" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mood_scan_reminder" />
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/how_often_do_you_want_to_be_reminded_to_" />
+                        <xime.ui.common.Dropdown android:id="@+id/dropdown_mood" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:minHeight="48dp" />
+                    </xime.ui.layout.LinearLayout>
+                </xime.ui.layout.CardLayout>
+                <xime.ui.layout.CardLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:xoerisCornerRadius="12dp"
+                    app:xoerisElevation="0dp">
+
+                    <xime.ui.layout.LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <xime.ui.view.TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:text="@string/appearance"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="?attr/colorPrimary" />
+
+                        <xime.ui.common.Dropdown
+                            android:id="@+id/dropdown_theme"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp"
+                            android:minHeight="48dp" />
+
+                        <xime.ui.view.TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:text="@string/language"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="?attr/colorPrimary" />
+
+                        <xime.ui.common.Dropdown
+                            android:id="@+id/dropdown_language"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
+
+                        <xime.ui.layout.LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <xime.ui.layout.LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/disable_glass_blur"
+                                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                                    android:textColor="?attr/colorOnSurface" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/turn_off_background_glass_obscura_render"
+                                    android:textAppearance="?attr/textAppearanceBodySmall"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+                            </xime.ui.layout.LinearLayout>
+
+                            <xime.ui.common.Switch
+                                android:id="@+id/switch_disable_blur"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="false" />
+                        </xime.ui.layout.LinearLayout>
+                            
+                        <xime.ui.view.TextView
+                            android:id="@+id/text_blur_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:text="Blur Type"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="?attr/colorPrimary" />
+
+                        <xime.ui.common.Dropdown
+                            android:id="@+id/dropdown_blur_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
+                    </xime.ui.layout.LinearLayout>
+                </xime.ui.layout.CardLayout>
+                <xime.ui.layout.CardLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="30dp" app:xoerisElevation="0dp">
+                    <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/about" />
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:textColor="?attr/colorOnSurface" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/xoeris_mova" />
+                        <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant" android:alpha="0.8" android:id="@+id/text_app_version" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_version_format" />
+                    </xime.ui.layout.LinearLayout>
+                </xime.ui.layout.CardLayout>
+            </xime.ui.layout.LinearLayout>
+        </xime.ui.layout.NestedScrollView>
+    </xime.ui.layout.ReflectLayout>
+</xime.ui.layout.LinearLayout>

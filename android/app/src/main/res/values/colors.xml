@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#ff000000</color>
+    <color name="white">#ffffffff</color>
+    <color name="xime_gold_accent">#FFFFD600</color>
+
+    <color name="yellow_primary">#38bdf8</color>
+    <color name="yellow_primary_variant">#0284c7</color>
+    <color name="yellow_on_primary">#082f49</color>
+
+    <color name="xoeris_primary">#ff38bdf8</color>
+    <color name="xoeris_accent">#ff38bdf8</color>
+    <color name="xoeris_success">#ff34c759</color>
+    <color name="xoeris_warning">#ffff9500</color>
+    <color name="xoeris_error">#ffff3b30</color>
+
+    <color name="xoeris_bg_dark">#ff1c1c1e</color>
+    <color name="xoeris_bg_light">#fff2f2f7</color>
+
+    <color name="xoeris_text_primary_light">#ff000000</color>
+    <color name="xoeris_text_primary_dark">#ffffff</color>
+    <color name="xoeris_text_primary">@color/xoeris_text_primary_light</color>
+
+    <color name="xoeris_text_secondary_light">#8e8e93</color>
+    <color name="xoeris_text_secondary_dark">#aeaeb2</color>
+    <color name="xoeris_text_secondary">@color/xoeris_text_secondary_light</color>
+    <color name="text_secondary">@color/xoeris_text_secondary_light</color>
+
+    <color name="xoeris_glass_white">#15ffffff</color>
+    <color name="xoeris_glass_dark">#25000000</color>
+    <color name="xoeris_glass_border">#30ffffff</color>
+    <color name="xoeris_glass_highlight">#45ffffff</color>
+    <color name="xoeris_ripple_light">#20000000</color>
+    <color name="xoeris_ripple_dark">#20ffffff</color>
+    <color name="xoeris_glow_yellow">#4038bdf8</color>
+
+    <!-- Gamification Ranks & Badges -->
+    <color name="rank_s">#ff38bdf8</color>
+    <color name="rank_a">#af52de</color>
+    <color name="rank_b">#007aff</color>
+    <color name="rank_c">#34c759</color>
+    <color name="hp_red">#ff3b30</color>
+    <color name="xp_purple">#bf5af2</color>
+    <color name="coin_gold">#38bdf8</color>
+
+    <color name="md_theme_light_primary">#0369a1</color>
+    <color name="md_theme_light_onPrimary">#ffffff</color>
+    <color name="md_theme_light_primaryContainer">#bae6fd</color>
+    <color name="md_theme_light_onPrimaryContainer">#082f49</color>
+    <color name="md_theme_light_secondary">#50606e</color>
+    <color name="md_theme_light_onSecondary">#ffffff</color>
+    <color name="md_theme_light_secondaryContainer">#d3e5f5</color>
+    <color name="md_theme_light_onSecondaryContainer">#0c1d29</color>
+    <color name="md_theme_light_tertiary">#65587e</color>
+    <color name="md_theme_light_onTertiary">#ffffff</color>
+    <color name="md_theme_light_tertiaryContainer">#ecdcff</color>
+    <color name="md_theme_light_onTertiaryContainer">#211637</color>
+    <color name="md_theme_light_error">#ba1a1a</color>
+    <color name="md_theme_light_errorContainer">#ffdad6</color>
+    <color name="md_theme_light_onError">#ffffff</color>
+    <color name="md_theme_light_onErrorContainer">#410002</color>
+    <color name="md_theme_light_background">#fcfcff</color>
+    <color name="md_theme_light_onBackground">#191c1e</color>
+    <color name="md_theme_light_surface">#fcfcff</color>
+    <color name="md_theme_light_onSurface">#191c1e</color>
+    <color name="md_theme_light_surfaceVariant">#dee3e9</color>
+    <color name="md_theme_light_onSurfaceVariant">#42474e</color>
+    <color name="md_theme_light_outline">#71787e</color>
+    <color name="md_theme_light_inverseOnSurface">#f0f0f3</color>
+    <color name="md_theme_light_inverseSurface">#2e3133</color>
+    <color name="md_theme_light_inversePrimary">#38bdf8</color>
+    <color name="md_theme_light_shadow">#000000</color>
+    <color name="md_theme_light_surfaceTint">#0369a1</color>
+    <color name="md_theme_light_outlineVariant">#c1c7ce</color>
+    <color name="md_theme_light_scrim">#000000</color>
+
+    <color name="md_theme_dark_primary">#38bdf8</color>
+    <color name="md_theme_dark_onPrimary">#082f49</color>
+    <color name="md_theme_dark_primaryContainer">#075985</color>
+    <color name="md_theme_dark_onPrimaryContainer">#e0f2fe</color>
+    <color name="md_theme_dark_secondary">#d1e4ff</color>
+    <color name="md_theme_dark_onSecondary">#00334e</color>
+    <color name="md_theme_dark_secondaryContainer">#1e2a32</color>
+    <color name="md_theme_dark_onSecondaryContainer">#d1e4ff</color>
+    <color name="md_theme_dark_tertiary">#bfe9ff</color>
+    <color name="md_theme_dark_onTertiary">#00354a</color>
+    <color name="md_theme_dark_tertiaryContainer">#004967</color>
+    <color name="md_theme_dark_onTertiaryContainer">#bfe9ff</color>
+    <color name="md_theme_dark_error">#ffb4ab</color>
+    <color name="md_theme_dark_errorContainer">#93000a</color>
+    <color name="md_theme_dark_onError">#690005</color>
+    <color name="md_theme_dark_onErrorContainer">#ffdad6</color>
+    <color name="md_theme_dark_background">#0f0f0f</color>
+    <color name="md_theme_dark_onBackground">#e4e3db</color>
+    <color name="md_theme_dark_surface">#0f0f0f</color>
+    <color name="md_theme_dark_onSurface">#e4e3db</color>
+    <color name="md_theme_dark_surfaceVariant">#43474e</color>
+    <color name="md_theme_dark_onSurfaceVariant">#c3c7cf</color>
+    <color name="md_theme_dark_outline">#8e9199</color>
+    <color name="md_theme_dark_inverseOnSurface">#1b1c17</color>
+    <color name="md_theme_dark_inverseSurface">#e4e3db</color>
+    <color name="md_theme_dark_inversePrimary">#0369a1</color>
+    <color name="md_theme_dark_shadow">#000000</color>
+    <color name="md_theme_dark_surfaceTint">@color/yellow_primary</color>
+    <color name="md_theme_dark_outlineVariant">#43474e</color>
+    <color name="md_theme_dark_scrim">#000000</color>
+
+    <!-- ==========================================================
+         MOVA semantic palette — LIGHT values.
+         The night counterparts live in values-night/colors.xml and
+         are resolved automatically by the resource system, so any
+         @color/mova_* reference flips with the theme.
+         ========================================================== -->
+    <color name="mova_primary">#ff38bdf8</color>
+    <color name="mova_accent">@color/mova_primary</color>
+    <color name="mova_on_primary">#ff082f49</color>
+    <color name="mova_background">@color/md_theme_light_background</color>
+    <color name="mova_surface">@color/md_theme_light_surface</color>
+    <color name="mova_card">#ffffffff</color>
+    <color name="mova_card_high">#fff1f3f8</color>
+    <color name="mova_text_primary">@color/md_theme_light_onSurface</color>
+    <color name="mova_text_secondary">@color/md_theme_light_onSurfaceVariant</color>
+    <color name="mova_text_tertiary">#ff6f757a</color>
+    <color name="mova_text_disabled">#ff70757a</color>
+    <color name="mova_accent_secondary">#ff0284c7</color>
+    <color name="mova_track_surface">#1f191c1e</color>
+    <color name="mova_outline">#ffc1c7ce</color>
+    <color name="mova_divider">#ffe3e5ea</color>
+    <color name="mova_glass_tint">#99ffffff</color>
+    <color name="mova_glass_tint_strong">#e6ffffff</color>
+    <color name="mova_glass_border">#66ffffff</color>
+    <color name="mova_scrim">#99000000</color>
+
+    <!-- Compatibility aliases for Musify styles -->
+    <color name="musify_primary">@color/mova_primary</color>
+    <color name="musify_accent">@color/mova_accent</color>
+    <color name="musify_background">@color/md_theme_light_background</color>
+    <color name="musify_surface">@color/md_theme_light_surface</color>
+    <color name="musify_card">#ffffffff</color>
+    <color name="musify_text_primary">@color/md_theme_light_onSurface</color>
+    <color name="musify_text_secondary">@color/md_theme_light_onSurfaceVariant</color>
+</resources>

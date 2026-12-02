@@ -1,0 +1,202 @@
+plugins {
+    alias(libs.plugins.android.application)
+    // Google services Gradle plugin - makes google-services.json values accessible to Firebase SDKs
+    id 'com.google.gms.google-services'
+}
+
+def getXoerisVersionName() {
+    def versionPropsFile = file('version.properties')
+    def versionProps = new Properties()
+
+    if (versionPropsFile.exists()) {
+        versionPropsFile.withInputStream { stream ->
+            versionProps.load(stream)
+        }
+    } else {
+        versionProps.setProperty('majorRevisionCount', '1')
+        versionProps.setProperty('revisionCount', '0')
+        versionPropsFile.withOutputStream { stream ->
+            versionProps.store(stream, "Xoeris Version Properties")
+        }
+    }
+
+    def major = (versionProps.getProperty('majorRevisionCount') ?: versionProps.getProperty('majorVersion', '1')).toInteger()
+    def revision = versionProps.getProperty('revisionCount', '0').toInteger() + 1
+
+    if (revision >= 100000) {
+        revision = 0
+        major++
+    }
+
+    versionProps.setProperty('majorRevisionCount', major.toString())
+    versionProps.setProperty('revisionCount', revision.toString())
+    versionProps.remove('majorVersion')
+    versionPropsFile.withOutputStream { stream ->
+        versionProps.store(stream, "Auto-incremented by System")
+    }
+
+    def revHigh = String.format("%02d", (int)(revision / 1000))
+    def revLow = String.format("%03d", (int)(revision % 1000))
+
+    def now = new Date()
+    def day = now.format("dd").toInteger()
+    def month = now.format("MM").toInteger()
+    def yearFull = now.format("yyyy").toInteger()
+    def xoerisSum = day + month + yearFull
+
+    def xoerisHigh = String.format("%02d", (int)(xoerisSum / 100))
+    def xoerisLow = String.format("%02d", (int)(xoerisSum % 100))
+    def yearShort = now.format("yy")
+
+    return "${major}.${revHigh}.${revLow}.${xoerisHigh}.${xoerisLow}.${yearShort}"
+}
+
+def xoerisVersionName = getXoerisVersionName()
+
+android {
+    namespace 'com.xoeris.android.app.mova'
+    compileSdk 37
+
+    splits {
+        abi {
+            enable true
+            reset()
+            include "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            universalApk true
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.xoeris.android.app.mova"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName xoerisVersionName
+
+        resValue "string", "app_version_format", "Version %s - Xoeris MOVA for Android"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../release.keystore')
+            storePassword 'xescmova2026'
+            keyAlias 'xoerisandroidmova'
+            keyPassword 'xescmova2026'
+        }
+    }
+
+    buildTypes {
+        debug {
+            versionNameSuffix ".44"
+        }
+        release {
+            versionNameSuffix ".52"
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    tasks.withType(JavaCompile) {
+        options.compilerArgs << "-Xlint:deprecation"
+    }
+
+    buildFeatures {
+        viewBinding = true
+        dataBinding = true
+        resValues = true
+        buildConfig = true
+    }
+
+    androidResources {
+        noCompress 'task', 'onnx'
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def now = new Date().format("yyyy-MM-dd HH.mm")
+        variant.outputs.forEach { output ->
+            def vCode = output.versionCode.get()
+            def vName = output.versionName.get()
+            def buildTypeName = variant.buildType?.toUpperCase() ?: ""
+
+            def abi = output.filters.find { it.filterType.name() == 'ABI' }?.identifier
+            def abiSuffix = abi ? "-${abi}" : ""
+
+            output.outputFileName.set("MOVA v${vName} build(${vCode}) ${now} - ${buildTypeName}${abiSuffix}.apk")
+        }
+    }
+}
+
+dependencies {
+    // Firebase BoM - ensures compatible Firebase library versions
+    implementation platform('com.google.firebase:firebase-bom:34.18.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    // Trained expression network (FER+) fused with the Action Unit engine for mood scans.
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'
+
+    implementation project(':XIME.UI')
+    implementation project(':XIME.Animation')
+    implementation project(':XIME.Haptic')
+    implementation project(':XIME.Graphics')
+    implementation project(':XIME.Core')
+    implementation libs.androidx.annotation
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.navigation.fragment
+    implementation libs.navigation.ui
+    implementation libs.activity
+    implementation libs.fragment
+    implementation libs.recyclerview
+
+    implementation project(':XIME.Persistence')
+    implementation libs.core.splashscreen
+    implementation "androidx.preference:preference:1.2.1"
+
+    implementation libs.lifecycle.viewmodel
+    implementation libs.lifecycle.livedata
+
+    implementation libs.glide
+    annotationProcessor libs.glide.compiler
+
+    implementation libs.gson
+    implementation libs.androidx.localbroadcastmanager
+    implementation libs.rxjava
+    implementation libs.rxandroid
+
+    implementation libs.androidx.work.runtime
+    implementation libs.androidx.work.rxjava3
+
+    implementation libs.lottie
+
+    implementation libs.fastadapter
+    implementation libs.fastadapter.extensions1.diff
+    implementation libs.fastadapter.extensions1.binding
+
+    implementation libs.androidx.startup.runtime
+    implementation libs.kotlinx.coroutines.android
+
+    implementation libs.camerax.core
+    implementation libs.camerax.camera2
+    implementation libs.camerax.lifecycle
+    implementation libs.camerax.view
+
+    // MediaPipe Face Landmarker (478 3D landmarks + 52 ARKit neural blendshapes)
+    implementation 'com.google.mediapipe:tasks-vision:0.10.26.1'
+    implementation 'com.google.android.gms:play-services-auth:20.7.0'
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}
+
