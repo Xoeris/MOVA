@@ -44,3 +44,9 @@ cd android
 ```
 
 The APK ends up in `android/app/build/outputs/apk/`.
+
+## License
+
+MOVA is source-visible proprietary software under the [MOVA license](LICENSE.md). You can read, build and run it for your own use. Redistribution, forking and reuse of the code are not allowed without permission. Third-party components keep their own licenses.
+
+Copyright (c) 2026 Xoeris
