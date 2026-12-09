@@ -15,7 +15,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MovaApi {
-    private static final String BASE_URL = "https://api.xoeris.com/api/database1/user/";
+    private static final String BASE_URL = "/api/database1/user/";
     private static final String APP_SECRET = "mova-dev-secret-123";
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -87,7 +87,7 @@ public class MovaApi {
     public static void login(String identifier, String password, String deviceId, String otp, boolean rememberDevice, ApiCallback callback) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://api.xoeris.com/api/database1/login");
+                URL url = new URL("/api/database1/login");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setRequestProperty("Content-Type", "application/json");
@@ -150,7 +150,7 @@ public class MovaApi {
     public static void requestOtp(String email, ApiCallback callback) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://api.xoeris.com/api/database1/request-otp");
+                URL url = new URL("/api/database1/request-otp");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setRequestProperty("Content-Type", "application/json");
@@ -207,7 +207,7 @@ public class MovaApi {
     public static void updateProfile(String email, String otp, String newUsername, String newEmail, String newPassword, ApiCallback callback) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://api.xoeris.com/api/database1/update-profile");
+                URL url = new URL("/api/database1/update-profile");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setRequestProperty("Content-Type", "application/json");
@@ -268,7 +268,7 @@ public class MovaApi {
     public static void googleLogin(String credential, ApiCallback callback) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://api.xoeris.com/api/database1/google-login");
+                URL url = new URL("/api/database1/google-login");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setRequestProperty("Content-Type", "application/json");
@@ -321,7 +321,7 @@ public class MovaApi {
     public static void githubLogin(String code, ApiCallback callback) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://api.xoeris.com/api/database1/github-login");
+                URL url = new URL("/api/database1/github-login");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setRequestProperty("Content-Type", "application/json");
@@ -352,7 +352,7 @@ public class MovaApi {
     public static void syncSubscription(String token, ApiCallback callback) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://api.xoeris.com/api/database1/sync");
+                URL url = new URL("/api/database1/sync");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("GET");
                 conn.setConnectTimeout(15000);
