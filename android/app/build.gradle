@@ -81,9 +81,9 @@ android {
     signingConfigs {
         release {
             storeFile file('../release.keystore')
-            storePassword 'xescmova2026'
+            storePassword (project.findProperty('MOVA_STORE_PASSWORD') ?: System.getenv('MOVA_STORE_PASSWORD') ?: '')
             keyAlias 'xoerisandroidmova'
-            keyPassword 'xescmova2026'
+            keyPassword (project.findProperty('MOVA_KEY_PASSWORD') ?: System.getenv('MOVA_KEY_PASSWORD') ?: '')
         }
     }
 

@@ -16,7 +16,7 @@ import java.util.concurrent.Executors;
 
 public class MovaApi {
     private static final String BASE_URL = "/api/database1/user/";
-    private static final String APP_SECRET = "mova-dev-secret-123";
+    private static final String APP_SECRET = ""; // set your own app secret; do not commit real values
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
