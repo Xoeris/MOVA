@@ -205,6 +205,265 @@ priority, and tiredness suggests a short warm-up. The wording follows the thesis
   and the code as the current implementation.
 - The thesis calls the five moods anxious, calm, happy, annoyed and tired. The code uses the five labels listed above.
 
+## Architecture and flows
+
+The diagrams below are drawn from the code in `android/app/src/main/java/com/xoeris/android/app/mova`, not from the thesis.
+Where the two differ, see the section above.
+
+### Architecture
+
+```mermaid
+flowchart TB
+    subgraph UI["Screens (XIME.UI, BlurLayout glass panels)"]
+        Splash["SplashActivity"]
+        Onb["XoerisOnboardingActivity (from XIME)"]
+        Scan["MoodScanActivity"]
+        Main["MainActivity with footer tabs"]
+        Acc["AccountManagementActivity"]
+        Home["HomeView and DashboardView"]
+        Tasks["TaskManagementFragment"]
+        DMood["DailyMoodFragment"]
+        Trend["MoodTrendView"]
+        Set["SettingsView"]
+        Timer["Timer, Alarm and Stopwatch"]
+    end
+
+    subgraph Mood["Mood engine (manager)"]
+        Session["MoodScanSession"]
+        Heur["HeuristicMoodClassifier"]
+        FER["FacialExpressionEngine"]
+        Learned["LearnedEmotionModel"]
+        Resolver["MoodRecommendationResolver"]
+        Manager["MoodRecognitionManager"]
+    end
+
+    subgraph Ext["On-device runtimes"]
+        MP["MediaPipe Face Landmarker"]
+        ORT["ONNX Runtime with enet_b0_8_va_mtl.onnx"]
+        Cam["CameraX front camera"]
+    end
+
+    subgraph Data["Persistence (XIME.Persistence, Peroom)"]
+        DB[("MovaDatabase v3")]
+        TaskT["tasks table"]
+        MoodT["moods table"]
+    end
+
+    subgraph Bg["Background"]
+        Work["MoodReminderWorker via WorkManager"]
+        Sched["QuestSchedulerManager and AlarmManager"]
+        Overlay["PriorityTaskOverlayService"]
+    end
+
+    Api["MovaApi: account calls over HTTP"]
+
+    Splash --> Onb --> Scan --> Main
+    Main --> Home
+    Main --> Tasks
+    Main --> DMood
+    Main --> Trend
+    Main --> Set
+    Main --> Acc
+    Home --> Timer
+    Cam --> Session
+    Scan --> Session
+    Session --> Heur
+    Heur --> FER
+    FER --> MP
+    Session --> Learned
+    Learned --> ORT
+    Session --> Resolver
+    Scan --> Manager
+    Manager --> MoodT
+    DB --- TaskT
+    DB --- MoodT
+    Tasks --> TaskT
+    Home --> TaskT
+    Home -. "latest mood filter" .-> MoodT
+    Trend --> MoodT
+    Set --> Work
+    Work -. "notification opens" .-> Scan
+    Tasks --> Sched
+    Sched --> Overlay
+    Acc --> Api
+```
+
+### App launch and navigation
+
+```mermaid
+flowchart TD
+    A([App starts]) --> B["SplashActivity: 1.2 s progress animation"]
+    B --> C{"Camera and, on Android 13+, notification permission granted?"}
+    C -- yes --> E
+    C -- no --> D["Ask for permissions"]
+    D --> D2{"All granted?"}
+    D2 -- yes --> E
+    D2 -- no --> D3["Dialog: Try Again or Exit"]
+    D3 -- "Try Again" --> C
+    D3 -- Exit --> X([App closes])
+    E["XoerisOnboardingActivity: onboarding and shared login, guest use allowed"] --> F["MoodScanActivity"]
+    F --> G{"Camera works?"}
+    G -- "no camera or denied" --> H["Toast, continue to MainActivity"]
+    G -- yes --> I["Mood scan"]
+    I --> J["Result overlay, Proceed or Try Another Way"]
+    J --> H
+    H --> K["MainActivity opens on the Home tab"]
+    K --> T{"Footer tab"}
+    T --> T1["Home: dashboard and today's tasks"]
+    T --> T2["Task Management"]
+    T --> T3["Daily Mood"]
+    T --> T4["Mood Trend"]
+    T --> T5["Settings"]
+    K --> P["Profile icon: AccountManagementActivity"]
+```
+
+### Mood scan pipeline
+
+```mermaid
+flowchart TD
+    CAM["CameraX ImageAnalysis, front camera, 640 x 480, keep only latest frame"] --> BMP["ImageProxy to bitmap, rotate upright, close proxy"]
+    BMP --> LM["MediaPipe detectForVideo with a strictly increasing timestamp"]
+    LM --> FACE{"Face found?"}
+    FACE -- no --> NF["onNoFaceDetected, show hint"]
+    NF --> TO{"At least 8.5 s elapsed?"}
+    TO -- yes --> FIN
+    TO -- no --> CAM
+    FACE -- yes --> SUB{"Every 2nd valid frame and model loaded?"}
+    SUB -- yes --> CROP["Roll-aligned face crop, 224 x 224 RGB"]
+    CROP --> NET["EfficientNet-B0 on a single inference thread: 8 emotion logits plus valence and arousal"]
+    NET --> LAST["Keep latest prediction"]
+    SUB -- no --> BS
+    FACE --> BS["FacialExpressionEngine: 52 blendshapes, head pose, eyelid, yawn and gaze history"]
+    BS --> BSD["Blendshape mood distribution, pose quality"]
+    BSD --> FUSE{"Network reading younger than 1 s?"}
+    LAST --> FUSE
+    FUSE -- yes --> BLEND["blend: 0.62 network weight, tired uses 0.50 or 0.68 blendshape weight"]
+    FUSE -- no --> ONLY["Blendshape distribution only"]
+    BLEND --> ACC
+    ONLY --> ACC["Accumulate weighted by quality and certainty, count winner per frame"]
+    ACC --> RDY{"36 valid frames, at least 2.8 s and temporal window warm, or 8.5 s with at least 10 frames?"}
+    RDY -- no --> CAM
+    RDY -- yes --> FIN["Build final result"]
+    FIN --> ENOUGH{"At least 10 valid frames?"}
+    ENOUGH -- no --> NEU["NEUTRAL with confidence 0.5"]
+    ENOUGH -- yes --> CONF["Winner, confidence from margin, agreement and reader agreement, clamped to 0.52 to 0.96"]
+    NEU --> RES
+    CONF --> RES["MoodRecommendationResolver"]
+    RES --> SAVE["MoodRecognitionManager.saveResult to the moods table"]
+    SAVE --> SHOW["Result overlay on MoodScanActivity"]
+```
+
+### From a mood to the task list
+
+```mermaid
+flowchart TD
+    M["moods table: latest row"] --> H["HomeView observes getLatestMood"]
+    H --> CARD["Update mood card"]
+    H --> POP["Show recommendation popup once per timestamp"]
+    H --> F["DashboardView.applyMoodFilter"]
+    F --> ACT{"recommendedAction"}
+    ACT -- SORT_HIGHEST_EFFORT --> S1["Sort the day's tasks with HIGH priority first"]
+    ACT -- SINGLE_MICRO_TASK --> S2["Keep one LOW priority task, else the first task"]
+    ACT -- SINGLE_TOP_PRIORITY --> S3["Keep only the first task of the list"]
+    ACT -- "WARMUP_CARD or NO_CHANGE" --> S4["List is not changed"]
+    S1 --> OUT["Rendered day timeline and task card"]
+    S2 --> OUT
+    S3 --> OUT
+    S4 --> OUT
+```
+
+| Mood label | Action type | Effect on the list |
+| --- | --- | --- |
+| EXCITED_HAPPY | SORT_HIGHEST_EFFORT | HIGH priority tasks first |
+| IRRITATED_FRUSTRATED | SINGLE_MICRO_TASK | One low-priority task |
+| TIRED_SLEEPY | WARMUP_CARD | Message about a short warm-up, list not changed |
+| ANXIOUS_OVERWHELMED | SINGLE_TOP_PRIORITY | Only the top task |
+| NEUTRAL | NO_CHANGE | None |
+
+### Task reminders and the priority overlay
+
+```mermaid
+flowchart TD
+    S["Task saved with a reminder time"] --> SCH["QuestSchedulerManager.scheduleQuestReminder"]
+    SCH --> PAST{"Reminder time already passed?"}
+    PAST -- "more than a minute ago" --> CANCEL["Cancel the alarm"]
+    PAST -- "within the minute" --> NOW["Fire in 250 ms"]
+    PAST -- no --> EX["setExactAndAllowWhileIdle, falls back to inexact if exact alarms are denied"]
+    NOW --> EX
+    EX --> R["QuestAlarmReceiver fires"]
+    R --> PR{"Priority HIGH?"}
+    PR -- no --> NOTIF["Notification, channel Quest Reminders"]
+    PR -- yes --> APP{"MainActivity in front?"}
+    APP -- yes --> DLG["In-app broadcast opens an alert dialog"]
+    APP -- no --> CAN{"Overlay permission granted?"}
+    CAN -- yes --> OVL["PriorityTaskOverlayService full-screen prompt"]
+    CAN -- no --> NOTIF2["Notification only, channel High Priority Tasks"]
+    DLG --> NOTIF2
+    OVL --> NOTIF2
+    OVL --> ACTN{"User action"}
+    ACTN -- "Mark complete" --> DONE["Task completed, reminders cancelled"]
+    ACTN -- "Dismiss after countdown" --> FU["Schedule follow-up reminder by the task's remind-every option"]
+    FU --> R
+```
+
+### Mood check-in reminders
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant S as Settings
+    participant W as WorkManager
+    participant R as MoodReminderWorker
+    participant N as Notification
+    participant Sc as MoodScanActivity
+    U->>S: Choose mood reminder interval
+    alt None
+        S->>W: cancelUniqueWork
+    else Hourly or Daily
+        S->>W: enqueueUniquePeriodicWork, 1 h or 24 h, policy UPDATE
+    end
+    W->>R: doWork
+    R->>N: "Mood Scan Reminder" on channel mood_scan_channel
+    U->>N: Tap
+    N->>Sc: Open scan, clear task stack
+    Sc->>Sc: Run scan and save result
+```
+
+### Sign-in and account calls
+
+`MovaApi` sends account fields to `/api/database1/*` (login, request-otp, update-profile, Google and GitHub login, sync). Face data is never part of these calls.
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant App as MOVA
+    participant Api as Account API
+    U->>App: Open Account screen
+    alt Password account
+        U->>App: Change name, email or password
+        App->>Api: request-otp with the current email
+        Api-->>U: One-time code by email
+        U->>App: Enter code
+        App->>Api: update-profile with code and new fields
+        Api-->>App: Result
+    else Google account
+        Note over App: Email and sign-in are managed by Google, only the display name can change
+        U->>App: Update display name
+    end
+    U->>App: Log out
+    App->>App: Google sign-out, XIME clearAccess, back to the login screen with the back stack cleared
+```
+
+### User flows
+
+**First run.** Splash, grant camera and notification permission, onboarding and login (guest use is possible), first mood scan, result overlay, Home.
+
+**Checking in on a mood.** Open the reminder notification or start the app, hold still in the frame for about three seconds, read the message, tap Proceed, and see the task list reshaped on Home. Daily Mood shows the day's reading and Mood Trend shows the last five days.
+
+**Planning a task.** Open Task Management or tap a day on the dashboard calendar, fill the task editor with title, category, priority, difficulty, due date and reminder, save. The alarm is scheduled at the same moment. Completing the task from the list or from the overlay cancels its reminder.
+
+**Focusing.** Open the timer, pick a preset duration, optionally attach one of the open tasks, and start. Alarms and the stopwatch sit beside it.
+
 ## Privacy
 
 The thesis makes on-device processing a design requirement so that face data stays on the phone and the scan works
