@@ -17,4 +17,4 @@ local.properties*
 *.before-*
 
 # Firebase client config (supply your own)
-android/app/google-services.json
+Android/app/google-services.json

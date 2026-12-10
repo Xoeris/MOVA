@@ -207,7 +207,7 @@ priority, and tiredness suggests a short warm-up. The wording follows the thesis
 
 ## Architecture and flows
 
-The diagrams below are drawn from the code in `android/app/src/main/java/com/xoeris/android/app/mova`, not from the thesis.
+The diagrams below are drawn from the code in `Android/app/src/main/java/com/xoeris/android/app/mova`, not from the thesis.
 Where the two differ, see the section above.
 
 ### Architecture
@@ -488,14 +488,14 @@ reference studied in the thesis, used sparingly so the interface stays low in di
 ## Building
 
 Requires Android Studio or a JDK plus the Android SDK. Min SDK 24, target SDK 36. Gradle includes the XIME modules by
-relative path (see `android/settings.gradle`), so keep the folder layout of the Programmings tree.
+relative path (see `Android/settings.gradle`), so keep the folder layout of the Programmings tree.
 
 ```bash
-cd android
+cd Android
 ./gradlew assembleRelease
 ```
 
-The APK ends up in `android/app/build/outputs/apk/`.
+The APK ends up in `Android/app/build/outputs/apk/`.
 
 ## Credits
 
@@ -520,7 +520,7 @@ Models and data.
 Libraries. XIME, AndroidX (AppCompat, Navigation, Fragment, Activity, RecyclerView, Preference, Lifecycle, Work,
 Startup, Core SplashScreen, CameraX 1.4.1), Material Components, Firebase (Analytics, via the BoM) and Google Play
 Services Auth, Glide, Lottie, FastAdapter, RxJava 3 and RxAndroid, Kotlin Coroutines, Gson, and the Gradle and Android
-Gradle Plugin toolchain. Their versions are in `android/gradle/libs.versions.toml` and `android/app/build.gradle`.
+Gradle Plugin toolchain. Their versions are in `Android/gradle/libs.versions.toml` and `Android/app/build.gradle`.
 
 Design references named in the thesis: Material Design (grid and type scale), Xiaomi HyperOS, the ADHD Awareness Month
 campaign, Procrastination Awareness Week, and Dribbble app references. Illustrations, logo and icons were made for the
