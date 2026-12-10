@@ -150,13 +150,17 @@ dependencies {
     implementation project(':XIME.Haptic')
     implementation project(':XIME.Graphics')
     implementation project(':XIME.Core')
+    implementation libs.androidx.activity.ktx
     implementation libs.androidx.annotation
     implementation libs.appcompat
+    implementation libs.constraintlayout
     implementation libs.material
     implementation libs.navigation.fragment
+    implementation libs.navigation.fragment.ktx
     implementation libs.navigation.ui
     implementation libs.activity
     implementation libs.fragment
+    implementation libs.navigation.ui.ktx
     implementation libs.recyclerview
 
     implementation project(':XIME.Persistence')
