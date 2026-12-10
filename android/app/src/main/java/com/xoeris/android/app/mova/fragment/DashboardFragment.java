@@ -202,16 +202,16 @@ public class DashboardFragment extends FrameLayout {
         // ==========================================
         FrameLayout heroCard = new FrameLayout(scene);
 
-        // Illustrated background (xoeris_stay_on_track.svg) with a left scrim so the text stays readable.
+        // Blue gradient background with the "Stay in focus" onboarding illustration on the right.
+        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.parseColor("#062B54"), Color.parseColor("#1E5FAE")});
+        heroCard.setBackground(heroBg);
         ImageView heroArt = new ImageView(scene);
-        heroArt.setImageResource(com.xoeris.android.app.mova.R.drawable.xoeris_stay_on_track);
-        heroArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        heroCard.addView(heroArt, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        View heroScrim = new View(scene);
-        GradientDrawable scrim = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{Color.parseColor("#C0062B54"), Color.parseColor("#66062B54"), Color.TRANSPARENT});
-        heroScrim.setBackground(scrim);
-        heroCard.addView(heroScrim, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        heroArt.setImageResource(com.xoeris.android.app.mova.R.drawable.mova_page_4);
+        heroArt.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        FrameLayout.LayoutParams heroArtLp = new FrameLayout.LayoutParams(dpToPx(165), dpToPx(165), Gravity.END | Gravity.CENTER_VERTICAL);
+        heroArtLp.rightMargin = dpToPx(8);
+        heroCard.addView(heroArt, heroArtLp);
         heroCard.setClipToOutline(true);
         heroCard.setOutlineProvider(new android.view.ViewOutlineProvider() {
             @Override public void getOutline(View view, android.graphics.Outline outline) {
@@ -221,7 +221,7 @@ public class DashboardFragment extends FrameLayout {
 
         LinearLayout heroCardContent = new LinearLayout(scene);
         heroCardContent.setOrientation(LinearLayout.VERTICAL);
-        heroCardContent.setPadding(dpToPx(28), dpToPx(24), dpToPx(170), dpToPx(24));
+        heroCardContent.setPadding(dpToPx(24), dpToPx(24), dpToPx(170), dpToPx(24));
 
         TextView mainLabelText = new TextView(scene);
         mainLabelText.setText("Daily Focus");
@@ -230,7 +230,8 @@ public class DashboardFragment extends FrameLayout {
 
         TextView focusHeadlineText = new TextView(scene);
         focusHeadlineText.setText("Stay on Track Today");
-        focusHeadlineText.setTextSize(24f);
+        focusHeadlineText.setTextSize(22f);
+        focusHeadlineText.setMaxLines(2);
         focusHeadlineText.setTextColor(Color.WHITE);
         focusHeadlineText.setTypeface(null, android.graphics.Typeface.BOLD);
         focusHeadlineText.setPadding(0, dpToPx(4), 0, dpToPx(12));

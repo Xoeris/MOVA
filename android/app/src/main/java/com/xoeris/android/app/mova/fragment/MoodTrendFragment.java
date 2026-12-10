@@ -383,24 +383,8 @@ public class MoodTrendFragment extends FrameLayout {
 
     /** Shows the illustration that matches the exact mood condition. */
     private void updateTodayArt(String label) {
-        int art = com.xoeris.android.app.mova.R.drawable.xoeris_mood_neutral;
-        String key = label == null ? "NEUTRAL" : label.toUpperCase();
-        switch (key) {
-            case "EXCITED_HAPPY":
-                art = com.xoeris.android.app.mova.R.drawable.xoeris_mood_happy;
-                break;
-            case "IRRITATED_FRUSTRATED":
-                art = com.xoeris.android.app.mova.R.drawable.xoeris_mood_irritated;
-                break;
-            case "TIRED_SLEEPY":
-                art = com.xoeris.android.app.mova.R.drawable.xoeris_mood_tired;
-                break;
-            case "ANXIOUS_OVERWHELMED":
-                art = com.xoeris.android.app.mova.R.drawable.xoeris_mood_anxious;
-                break;
-            default:
-                break;
-        }
+        // Fixed "Check in with your mood" onboarding illustration (Illustration 03).
+        int art = com.xoeris.android.app.mova.R.drawable.mova_page_3;
         if (todayArt == null) return;
         if (art != 0) {
             todayArt.setImageResource(art);
