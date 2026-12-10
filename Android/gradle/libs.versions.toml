@@ -42,6 +42,7 @@ okhttp = "5.4.0"
 spline = "0.2.4"
 camerax = "1.4.1"
 annotation = "1.10.0"
+activityKtx = "1.13.0"
 
 [libraries]
 camerax-core = { group = "androidx.camera", name = "camera-core", version.ref = "camerax" }
@@ -127,6 +128,7 @@ zxing = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 zxing-android-embedded = { group = "com.journeyapps", name = "zxing-android-embedded", version.ref = "zxing-android-embedded" }
 spline-runtime = { group = "design.spline", name = "spline-runtime", version.ref = "spline" }
 androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

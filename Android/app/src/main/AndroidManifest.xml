@@ -5,7 +5,6 @@
     <!-- Network (auth API, Firebase) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -14,13 +13,16 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
 
     <application
-        android:enableOnBackInvokedCallback="false"
-        android:name="com.xoeris.android.app.mova.MovaApplication"
+        android:name=".MovaApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="false"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -30,58 +32,61 @@
 
         <!-- Splash Activity -->
         <activity
-            android:name="com.xoeris.android.app.mova.activity.SplashActivity"
+            android:name=".activity.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.Mova.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
         <!-- Main Activity -->
         <activity
-            android:name="com.xoeris.android.app.mova.activity.MainActivity"
+            android:name=".activity.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@style/Theme.Mova" />
 
         <!-- Account Management Activity -->
         <activity
-            android:name="com.xoeris.android.app.mova.activity.AccountManagementActivity"
+            android:name=".activity.AccountManagementActivity"
             android:exported="false"
             android:theme="@style/Theme.Mova" />
 
         <!-- Mood Face Recognition Activity -->
         <activity
-            android:name="com.xoeris.android.app.mova.activity.MoodScanActivity"
+            android:name=".activity.MoodScanActivity"
             android:exported="false"
             android:theme="@style/Theme.Mova" />
 
-
         <!-- Receiver for Quest Alarm Reminders -->
         <receiver
-            android:name="com.xoeris.android.app.mova.manager.QuestSchedulerManager$QuestAlarmReceiver"
+            android:name=".manager.QuestSchedulerManager$QuestAlarmReceiver"
             android:exported="false" />
-
         <receiver
-            android:name="com.xoeris.android.app.mova.manager.QuestSchedulerManager$QuestNotificationDismissReceiver"
+            android:name=".manager.QuestSchedulerManager$QuestNotificationDismissReceiver"
             android:exported="false" />
-
         <receiver
-            android:name="com.xoeris.android.app.mova.manager.QuestSchedulerManager$QuestFollowUpReceiver"
+            android:name=".manager.QuestSchedulerManager$QuestFollowUpReceiver"
             android:exported="false" />
 
         <service
-            android:name="com.xoeris.android.app.mova.service.PriorityTaskOverlayService"
+            android:name=".service.PriorityTaskOverlayService"
             android:exported="false"
-            android:stopWithTask="true"
-            android:foregroundServiceType="specialUse">
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="true">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Displays a user-requested, dismissible focus reminder for a scheduled high-priority task" />
         </service>
 
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mova"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
