@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">Rutinitas harian</string>
     <string name="setup_summary_focus">Timer fokus</string>
     <string name="setup_summary_checkin">Cek suasana hati</string>
+    <string name="setup_alarm_title">Pengingat tepat waktu</string>
+    <string name="setup_alarm_sub">Agar MOVA mengingatkanmu tepat pada waktu yang kamu pilih.</string>
+    <string name="setup_not_now">Nanti saja</string>
 </resources>

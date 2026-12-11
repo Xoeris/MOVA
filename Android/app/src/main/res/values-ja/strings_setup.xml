@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">毎日の習慣</string>
     <string name="setup_summary_focus">集中タイマー</string>
     <string name="setup_summary_checkin">気分チェック</string>
+    <string name="setup_alarm_title">時間どおりのリマインダー</string>
+    <string name="setup_alarm_sub">選んだ時刻ちょうどに MOVA がお知らせできます。</string>
+    <string name="setup_not_now">今はしない</string>
 </resources>

@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">Routines quotidiennes</string>
     <string name="setup_summary_focus">Minuteur</string>
     <string name="setup_summary_checkin">Points sur l’humeur</string>
+    <string name="setup_alarm_title">Rappels à l’heure</string>
+    <string name="setup_alarm_sub">Permet à MOVA de vous prévenir à l’heure exacte choisie.</string>
+    <string name="setup_not_now">Pas maintenant</string>
 </resources>

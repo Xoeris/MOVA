@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">Rotinas diárias</string>
     <string name="setup_summary_focus">Timer de foco</string>
     <string name="setup_summary_checkin">Check-ins de humor</string>
+    <string name="setup_alarm_title">Lembretes na hora</string>
+    <string name="setup_alarm_sub">Permite que o MOVA lembre você no horário exato escolhido.</string>
+    <string name="setup_not_now">Agora não</string>
 </resources>

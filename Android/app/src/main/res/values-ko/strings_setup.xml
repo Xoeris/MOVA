@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">매일 루틴</string>
     <string name="setup_summary_focus">집중 타이머</string>
     <string name="setup_summary_checkin">기분 체크</string>
+    <string name="setup_alarm_title">정시 알림</string>
+    <string name="setup_alarm_sub">선택한 시각에 정확히 MOVA가 알려드려요.</string>
+    <string name="setup_not_now">나중에</string>
 </resources>
