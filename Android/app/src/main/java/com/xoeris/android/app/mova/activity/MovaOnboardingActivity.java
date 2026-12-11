@@ -23,6 +23,7 @@ import android.text.TextWatcher;
 import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -192,6 +193,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
             default: pages[7] = readyPage(); break;
         }
         decorate(pages[index], index);
+        addPressAnimation(pages[index]);
         return pages[index];
     }
 
@@ -241,6 +243,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
         if (index != 0) hideKeyboard();
         if (index == PAGE_NOTIFICATIONS) fillNotifications();
         if (index == PAGES - 1) fillSummary();
+        enter(pages[index]);
 
         int total = totalPageCount();
         int step = total - PAGES + index + 1;
@@ -466,6 +469,45 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
         return track;
     }
 
+    /** Each time a page opens its pieces slide in one after another, alternating sides on some pages. */
+    private void enter(View page) {
+        if (!(page instanceof ScrollView)) return;
+        ViewGroup column = (ViewGroup) ((ScrollView) page).getChildAt(0);
+        int order = 0;
+        for (int i = 0; i < column.getChildCount(); i++) {
+            View child = column.getChildAt(i);
+            // Rows of tiles and lists animate item by item.
+            boolean group = child instanceof LinearLayout && ((LinearLayout) child).getChildCount() > 1;
+            if (group) {
+                ViewGroup items = (ViewGroup) child;
+                for (int k = 0; k < items.getChildCount(); k++) arrive(items.getChildAt(k), order++, k % 2 == 0 ? -1 : 1);
+            } else {
+                arrive(child, order++, 0);
+            }
+        }
+    }
+
+    private final java.util.Map<View, Float> restingAlpha = new java.util.WeakHashMap<>();
+
+    private void arrive(View view, int order, int side) {
+        view.animate().cancel();
+        // Remember the designed opacity, so reopening a page mid-animation does not leave it faded.
+        Float resting = restingAlpha.get(view);
+        if (resting == null) {
+            resting = view.getAlpha();
+            restingAlpha.put(view, resting);
+        }
+        view.setAlpha(0f);
+        view.setTranslationX(side * dp(36));
+        view.setTranslationY(dp(30));
+        view.setScaleX(.9f);
+        view.setScaleY(.9f);
+        view.animate().alpha(resting).translationX(0f).translationY(0f).scaleX(1f).scaleY(1f)
+                .setStartDelay(80L + 55L * order).setDuration(430)
+                .setInterpolator(new android.view.animation.OvershootInterpolator(1.2f))
+                .withEndAction(() -> view.animate().setStartDelay(0)).start();
+    }
+
     /** Morph transition: each setup page shrinks and fades as it leaves. */
     @Override protected void onHostScroll(float position) {
         for (int i = 0; i < PAGES; i++) {
@@ -539,6 +581,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
             @Override public void afterTextChanged(Editable s) {
                 name = s.toString().trim();
                 greet.run();
+                bounce(hello);
             }
         });
         input.setOnEditorActionListener((v, action, event) -> {
@@ -723,6 +766,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
             stops[i].setOnClickListener(v -> {
                 choose(focus, index);
                 paint.run();
+                bounce(dial);
             });
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(58), dp(58));
             p.setMarginStart(dp(7));
@@ -817,6 +861,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     private void fillNotifications() {
         if (notificationBody == null) return;
         notificationBody.removeAllViews();
+        notificationBody.post(() -> addPressAnimation(notificationBody));
         boolean allowed = NotificationManagerCompat.from(this).areNotificationsEnabled();
         notificationBody.addView(row(R.string.setup_notify_reminders, R.string.setup_notify_reminders_sub, allowed, v -> {
             if (!allowed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
