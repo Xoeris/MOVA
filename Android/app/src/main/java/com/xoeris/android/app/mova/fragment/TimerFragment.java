@@ -91,6 +91,9 @@ public class TimerFragment extends FrameLayout {
         this.cardSurfaceHigh = themeManager.getCardHighColor(scene);
         this.glassTint = themeManager.getGlassTint(scene);
 
+        timerTotalMs = com.xoeris.android.app.mova.manager.SetupPrefs.focusMinutes(scene) * 60 * 1000L;
+        timerRemainingMs = timerTotalMs;
+
         initUI();
         loadQuests();
     }
@@ -162,7 +165,7 @@ public class TimerFragment extends FrameLayout {
         displayContent.setPadding(48, 48, 48, 48);
 
         timerDisplay = new TextView(scene);
-        timerDisplay.setText("25:00");
+        timerDisplay.setText(String.format("%02d:00", timerTotalMs / 60000));
         timerDisplay.setTextSize(54f);
         timerDisplay.setTextColor(primaryColor);
         timerDisplay.setTypeface(null, Typeface.BOLD);

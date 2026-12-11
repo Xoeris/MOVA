@@ -181,7 +181,7 @@ public class DashboardView extends FrameLayout {
         avatarFrame.setBackground(avatarBg);
 
         android.content.SharedPreferences prefs = activity.getSharedPreferences("mova_prefs", android.content.Context.MODE_PRIVATE);
-        String savedName = prefs.getString("user_display_name", "Jackson Ruth");
+        String savedName = com.xoeris.android.app.mova.manager.SetupPrefs.displayName(activity, "Friend");
 
         TextView avatarText = new TextView(activity);
         avatarText.setText(getInitials(savedName));
@@ -499,7 +499,7 @@ public class DashboardView extends FrameLayout {
         cardHeaderRow.setPadding(0, 0, 0, dpToPx(16));
 
         android.content.SharedPreferences taskCardPrefs = activity.getSharedPreferences("mova_prefs", android.content.Context.MODE_PRIVATE);
-        String cardUserName = taskCardPrefs.getString("user_display_name", "MOVA");
+        String cardUserName = com.xoeris.android.app.mova.manager.SetupPrefs.displayName(activity, "MOVA");
 
         TextView cardAvatarBadge = new TextView(activity);
         cardAvatarBadge.setText(getInitials(cardUserName));

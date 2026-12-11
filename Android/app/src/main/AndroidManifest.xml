@@ -49,6 +49,13 @@
             android:launchMode="singleTask"
             android:theme="@style/Theme.Mova" />
 
+        <!-- First-run setup questions -->
+        <activity
+            android:name=".activity.MovaSetupActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mova"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Account Management Activity -->
         <activity
             android:name=".activity.AccountManagementActivity"

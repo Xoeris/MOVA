@@ -342,8 +342,7 @@ public class MainActivity extends BaseActivity {
         contentContainer.removeAllViews();
         engineHaptic.triggerClick();
 
-        android.content.SharedPreferences prefs = getSharedPreferences("mova_prefs", MODE_PRIVATE);
-        String userName = prefs.getString("user_display_name", "Jackson Ruth");
+        String userName = com.xoeris.android.app.mova.manager.SetupPrefs.displayName(this, "Friend");
 
         headerMenu.setVisibility(View.VISIBLE);
         headerMenu.updateScroll(0);
