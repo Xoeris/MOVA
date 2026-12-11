@@ -56,7 +56,8 @@ import xime.ui.onboarding.XoerisOnboardingActivity;
 
 /**
  * MOVA's onboarding: the six introduction pages from XIME, then eight optional setup pages in the
- * same pager, each with its own layout. The setup pages are only added until setup has run once.
+ * same pager, each with its own layout. All of them show on every launch and start blank; a page
+ * left blank keeps the earlier setting.
  */
 public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     private static final int PAGES = 8;
@@ -99,7 +100,6 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     private final Set<Integer> checkin = new LinkedHashSet<>();
 
     private int ink, muted, accent, surface, onAccent;
-    private Boolean withSetup;
     private boolean applied;
     private final View[] pages = new View[PAGES];
     private LinearLayout notificationBody;
@@ -113,8 +113,8 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
 
     @Override protected void onCreate(Bundle state) {
         // Answers must be back before the pages are built.
+        // Every launch starts blank; only a recreated screen gets its answers back, before the pages are built.
         if (state != null) restore(state);
-        else routineTime.add(0);
         super.onCreate(state);
         int start = state == null ? 0 : state.getInt("page", 0);
         if (start > 0) getWindow().getDecorView().post(() -> goToPage(start));
@@ -172,9 +172,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     // ------------------------------------------------------------------ XIME hooks
 
     @Override protected int hostPageCount() {
-        // Decided once, so finishing setup does not change the page count while it is on screen.
-        if (withSetup == null) withSetup = !SetupPrefs.isDone(this);
-        return withSetup ? PAGES : 0;
+        return PAGES;
     }
 
     @Override protected View createHostPage(int index) {
@@ -255,7 +253,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     }
 
     @Override protected void onOnboardingFinished() {
-        if (hostPageCount() == 0 || applied) return;
+        if (applied) return;
         applied = true;
         hideKeyboard();
         apply();
@@ -711,15 +709,27 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     // ------------------------------------------------------------------ Applying the answers
 
     private void apply() {
-        SharedPreferences.Editor editor = SetupPrefs.get(this).edit().putBoolean(SetupPrefs.KEY_DONE, true);
+        SharedPreferences saved = SetupPrefs.get(this);
+        // Routines that already became tasks, so showing the pages again never duplicates them.
+        Set<String> created = new LinkedHashSet<>(saved.getStringSet(SetupPrefs.KEY_ROUTINES, new LinkedHashSet<>()));
+        List<Integer> added = new ArrayList<>();
+        for (int i : routines) {
+            if (created.add(ROUTINE_IDS[i])) added.add(i);
+        }
+        SharedPreferences.Editor editor = saved.edit();
         if (!name.isEmpty()) editor.putString(SetupPrefs.KEY_NAME, name);
         if (!source.isEmpty()) editor.putString(SetupPrefs.KEY_SOURCE, SOURCE_IDS[first(source)]);
         if (!areas.isEmpty()) editor.putStringSet(SetupPrefs.KEY_AREAS, ids(AREA_IDS, areas));
-        if (!routines.isEmpty()) editor.putStringSet(SetupPrefs.KEY_ROUTINES, ids(ROUTINE_IDS, routines));
+        if (!added.isEmpty()) editor.putStringSet(SetupPrefs.KEY_ROUTINES, created);
+        if (!routineTime.isEmpty()) editor.putInt(SetupPrefs.KEY_ROUTINE_TIME, first(routineTime));
         if (!focus.isEmpty()) editor.putInt(SetupPrefs.KEY_FOCUS_MINUTES, FOCUS_MINUTES[first(focus)]);
         editor.apply();
-        if (!checkin.isEmpty()) applyCheckin(CHECKIN_VALUES[first(checkin)]);
-        if (!routines.isEmpty()) createRoutineTasks();
+        String previousCheckin = androidx.preference.PreferenceManager
+                .getDefaultSharedPreferences(this).getString("pref_mood_reminder", "");
+        if (!checkin.isEmpty() && !CHECKIN_VALUES[first(checkin)].equals(previousCheckin)) {
+            applyCheckin(CHECKIN_VALUES[first(checkin)]);
+        }
+        if (!added.isEmpty()) createRoutineTasks(added);
     }
 
     private static Set<String> ids(String[] all, Set<Integer> chosen) {
@@ -745,7 +755,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     }
 
     /** Each chosen routine becomes an ordinary daily task the user can edit or delete. */
-    private void createRoutineTasks() {
+    private void createRoutineTasks(List<Integer> chosen) {
         Context app = getApplicationContext();
         Calendar at = Calendar.getInstance();
         at.set(Calendar.HOUR_OF_DAY, TIME_HOURS[routineTime.isEmpty() ? 0 : first(routineTime)]);
@@ -754,7 +764,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
         at.set(Calendar.MILLISECOND, 0);
         if (at.getTimeInMillis() <= System.currentTimeMillis()) at.add(Calendar.DAY_OF_YEAR, 1);
         List<TaskEntity> tasks = new ArrayList<>();
-        for (int i : routines) {
+        for (int i : chosen) {
             TaskEntity task = new TaskEntity();
             task.title = getString(ROUTINE_LABELS[i]);
             task.description = "";
