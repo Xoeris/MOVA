@@ -244,7 +244,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
 
     /** These two can only be switched on in system settings, so say why before going there. */
     private void explain(int title, int message, String action) {
-        new android.app.AlertDialog.Builder(this)
+        xime.ui.dialog.BlurPopup.show(new android.app.AlertDialog.Builder(this)
                 .setTitle(title)
                 .setMessage(message)
                 .setCancelable(false)
@@ -257,7 +257,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
                     }
                 })
                 .setNegativeButton(R.string.setup_not_now, (d, w) -> nextPrompt())
-                .show();
+                .create());
     }
 
     @Override protected int hostPageCount() {
