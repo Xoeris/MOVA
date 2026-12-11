@@ -191,7 +191,50 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
             case 6: pages[6] = notificationPage(); break;
             default: pages[7] = readyPage(); break;
         }
+        decorate(pages[index], index);
         return pages[index];
+    }
+
+    // Like the six introduction pages, no two setup pages share a header, footer or backdrop.
+
+    private void decorate(View page, int index) {
+        GradientDrawable bg = null;
+        switch (index) {
+            case 0: // light falling from the top
+                bg = fade(GradientDrawable.Orientation.TOP_BOTTOM, tint(accent, 70), 36);
+                break;
+            case 2: // glow rising from the bottom
+                bg = fade(GradientDrawable.Orientation.BOTTOM_TOP, tint(0xFF8B9CF7, 60), 36);
+                break;
+            case 3: // one tall card
+                bg = round(tint(muted, 20), 32);
+                break;
+            case 4: // large soft circle behind the dial
+                bg = new GradientDrawable();
+                bg.setGradientType(GradientDrawable.RADIAL_GRADIENT);
+                bg.setColors(new int[] {tint(accent, 60), tint(accent, 0)});
+                bg.setGradientRadius(dp(300));
+                break;
+            case 5: // diagonal wash
+                bg = fade(GradientDrawable.Orientation.TL_BR, tint(0xFF4FD1A5, 55), 36);
+                break;
+            case 7: // accent frame
+                bg = round(tint(accent, 28), 36);
+                bg.setStroke(dp(2), accent);
+                break;
+            default: // plain
+                break;
+        }
+        if (bg != null) {
+            page.setBackground(bg);
+            page.setPadding(dp(10), 0, dp(10), 0);
+        }
+    }
+
+    private GradientDrawable fade(GradientDrawable.Orientation from, int color, float radiusDp) {
+        GradientDrawable d = new GradientDrawable(from, new int[] {color, color & 0x00FFFFFF});
+        d.setCornerRadius(dp(radiusDp));
+        return d;
     }
 
     @Override protected void bindHostHeader(LinearLayout header, int index) {
@@ -201,44 +244,226 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
 
         int total = totalPageCount();
         int step = total - PAGES + index + 1;
-        LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        top.addView(text(getString(R.string.setup_step, step, total), 13, muted, true),
-                new LinearLayout.LayoutParams(0, -2, 1f));
+        String count = getString(R.string.setup_step, step, total);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(0, 0, 0, dp(10));
+        header.addView(row, new LinearLayout.LayoutParams(-1, -2));
+
+        switch (index) {
+            case 0: // count on the left, outlined Skip pill
+                row.addView(text(count, 13, muted, true), weighted());
+                row.addView(skipPill(true), new LinearLayout.LayoutParams(-2, dp(38)));
+                break;
+            case 1: // round back button, slim bar, Skip
+                row.addView(circle("←", surface, ink, v -> goToPage(pageIndex() - 1), R.string.setup_back),
+                        new LinearLayout.LayoutParams(dp(42), dp(42)));
+                LinearLayout.LayoutParams barP = new LinearLayout.LayoutParams(0, dp(6), 1f);
+                barP.setMarginStart(dp(14));
+                barP.setMarginEnd(dp(6));
+                row.addView(bar(step, total), barP);
+                row.addView(skipPill(false), new LinearLayout.LayoutParams(-2, dp(42)));
+                break;
+            case 2: // count in a centred chip
+                row.addView(new View(this), new LinearLayout.LayoutParams(dp(72), 1));
+                row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+                TextView chip = text(count, 13, onAccent, true);
+                chip.setPadding(dp(16), dp(8), dp(16), dp(8));
+                chip.setBackground(round(accent, 20));
+                row.addView(chip);
+                row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+                TextView narrowSkip = skipPill(false);
+                narrowSkip.setMaxLines(2);
+                narrowSkip.setPadding(0, 0, 0, 0);
+                row.addView(narrowSkip, new LinearLayout.LayoutParams(dp(72), dp(42)));
+                break;
+            case 3: // one segment per page
+                LinearLayout segments = new LinearLayout(this);
+                for (int i = 0; i < total; i++) {
+                    View segment = new View(this);
+                    segment.setBackground(round(i < step ? accent : surface, 3));
+                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(6), 1f);
+                    p.setMarginEnd(dp(4));
+                    segments.addView(segment, p);
+                }
+                segments.setContentDescription(count);
+                row.addView(segments, weighted());
+                row.addView(skipPill(false), new LinearLayout.LayoutParams(-2, dp(42)));
+                break;
+            case 4: // large numeral
+                TextView numeral = text(step + " / " + total, 30, accent, true);
+                numeral.setContentDescription(count);
+                row.addView(numeral, weighted());
+                row.addView(skipPill(false), new LinearLayout.LayoutParams(-2, dp(42)));
+                break;
+            case 5: // Skip on the left, count on the right, bar underneath
+                row.addView(skipPill(true), new LinearLayout.LayoutParams(-2, dp(38)));
+                TextView right = text(count, 13, muted, true);
+                right.setGravity(Gravity.END);
+                row.addView(right, weighted());
+                LinearLayout.LayoutParams under = new LinearLayout.LayoutParams(-1, dp(3));
+                under.topMargin = dp(10);
+                header.addView(bar(step, total), under);
+                break;
+            case 6: // dots
+                LinearLayout dots = new LinearLayout(this);
+                dots.setGravity(Gravity.CENTER_VERTICAL);
+                for (int i = 0; i < total; i++) {
+                    View dot = new View(this);
+                    dot.setBackground(oval(i + 1 <= step ? accent : surface));
+                    int size = dp(i + 1 == step ? 12 : 7);
+                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(size, size);
+                    p.setMarginEnd(dp(7));
+                    dots.addView(dot, p);
+                }
+                dots.setContentDescription(count);
+                row.addView(dots, weighted());
+                row.addView(skipPill(false), new LinearLayout.LayoutParams(-2, dp(42)));
+                break;
+            default: // just the count, centred
+                TextView last = text(count, 13, accent, true);
+                last.setGravity(Gravity.CENTER);
+                last.setPadding(0, dp(10), 0, dp(6));
+                row.addView(last, weighted());
+                break;
+        }
+    }
+
+    @Override protected void bindHostFooter(LinearLayout footer, int index) {
+        View.OnClickListener back = v -> goToPage(pageIndex() - 1);
+        View.OnClickListener next = v -> nextPage();
+        String go = getString(index == PAGES - 1 ? R.string.setup_start : R.string.setup_continue);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        int height = 66;
+
+        switch (index) {
+            case 0: // Back link and a round arrow
+                row.addView(link(back), weighted());
+                row.addView(circle("→", accent, onAccent, next, R.string.setup_continue),
+                        new LinearLayout.LayoutParams(dp(64), dp(64)));
+                height = 74;
+                break;
+            case 1: // one wide light pill; Back is in the header
+                row.addView(button(go, ink, color(R.color.mova_background), next),
+                        new LinearLayout.LayoutParams(-1, dp(56)));
+                break;
+            case 2: // accent sheet holding a black pill
+                row.setBackground(round(accent, 28));
+                row.setPadding(dp(12), dp(12), dp(12), dp(12));
+                LinearLayout pill = new LinearLayout(this);
+                pill.setGravity(Gravity.CENTER_VERTICAL);
+                pill.setPadding(dp(7), 0, dp(7), 0);
+                pill.setBackground(round(0xFF0D0D10, 32));
+                pill.addView(circle("←", 0xFF2C2C2E, 0xFFFFFFFF, back, R.string.setup_back),
+                        new LinearLayout.LayoutParams(dp(46), dp(46)));
+                TextView label = button(go, 0, 0xFFFFFFFF, next);
+                pill.addView(label, new LinearLayout.LayoutParams(0, -1, 1f));
+                pill.addView(new View(this), new LinearLayout.LayoutParams(dp(46), 1));
+                row.addView(pill, new LinearLayout.LayoutParams(-1, -1));
+                height = 88;
+                break;
+            case 3: // Back link and a small pill
+                row.addView(link(back), weighted());
+                row.addView(button(go + "  →", accent, onAccent, next),
+                        new LinearLayout.LayoutParams(dp(160), dp(48)));
+                break;
+            case 4: // large centred circle with Back underneath
+                row.setOrientation(LinearLayout.VERTICAL);
+                row.setGravity(Gravity.CENTER_HORIZONTAL);
+                row.addView(circle("→", accent, onAccent, next, R.string.setup_continue),
+                        new LinearLayout.LayoutParams(dp(76), dp(76)));
+                row.addView(link(back), new LinearLayout.LayoutParams(-2, dp(36)));
+                height = 118;
+                break;
+            case 5: // two equal buttons, Back outlined
+                TextView outline = button(getString(R.string.setup_back), 0, ink, back);
+                GradientDrawable ring = round(0, 16);
+                ring.setStroke(dp(2), accent);
+                outline.setBackground(ring);
+                row.addView(outline, new LinearLayout.LayoutParams(0, dp(56), 1f));
+                TextView filled = button(go, accent, onAccent, next);
+                filled.setBackground(round(accent, 16));
+                LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, dp(56), 1f);
+                half.setMarginStart(dp(12));
+                row.addView(filled, half);
+                break;
+            case 6: // stacked
+                row.setOrientation(LinearLayout.VERTICAL);
+                row.setGravity(Gravity.CENTER_HORIZONTAL);
+                row.addView(button(go, accent, onAccent, next), new LinearLayout.LayoutParams(-1, dp(54)));
+                row.addView(link(back), new LinearLayout.LayoutParams(-2, dp(42)));
+                height = 100;
+                break;
+            default: // black bar with a wide button
+                row.setBackground(round(0xFF000000, 36));
+                row.setPadding(dp(14), dp(14), dp(14), dp(14));
+                row.addView(circle("←", 0xFF2C2C2E, 0xFFFFFFFF, back, R.string.setup_back),
+                        new LinearLayout.LayoutParams(dp(54), dp(54)));
+                LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(0, dp(58), 1f);
+                wide.setMarginStart(dp(10));
+                row.addView(button(go, accent, onAccent, next), wide);
+                height = 90;
+                break;
+        }
+        // XIME paints over the panel's own background while morphing, so the style lives in this child.
+        footer.getLayoutParams().height = dp(height + 6);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(height));
+        p.topMargin = dp(6);
+        footer.addView(row, p);
+    }
+
+    private LinearLayout.LayoutParams weighted() {
+        return new LinearLayout.LayoutParams(0, -2, 1f);
+    }
+
+    private TextView button(String label, int background, int foreground, View.OnClickListener click) {
+        TextView view = text(label, 16, foreground, true);
+        view.setGravity(Gravity.CENTER);
+        if (background != 0) view.setBackground(round(background, 30));
+        view.setOnClickListener(click);
+        return view;
+    }
+
+    private TextView circle(String arrow, int background, int foreground, View.OnClickListener click, int describe) {
+        TextView view = button(arrow, 0, foreground, click);
+        view.setTextSize(22);
+        view.setBackground(oval(background));
+        view.setContentDescription(getString(describe));
+        return view;
+    }
+
+    private TextView link(View.OnClickListener click) {
+        TextView view = text(getString(R.string.setup_back), 15, ink, true);
+        view.setGravity(Gravity.CENTER_VERTICAL);
+        view.setPadding(dp(12), 0, dp(12), 0);
+        view.setMinHeight(dp(44));
+        view.setOnClickListener(click);
+        return view;
+    }
+
+    private TextView skipPill(boolean outlined) {
         TextView skip = text(getString(R.string.setup_skip), 13, muted, true);
         skip.setGravity(Gravity.CENTER);
-        skip.setPadding(dp(12), 0, dp(4), 0);
-        skip.setMinHeight(dp(44));
+        skip.setPadding(dp(12), 0, dp(12), 0);
+        if (outlined) {
+            GradientDrawable ring = round(0, 20);
+            ring.setStroke(dp(1), tint(muted, 110));
+            skip.setBackground(ring);
+        }
         skip.setOnClickListener(v -> finishOnboarding());
-        top.addView(skip, new LinearLayout.LayoutParams(-2, -2));
-        header.addView(top, new LinearLayout.LayoutParams(-1, -2));
+        return skip;
+    }
 
-        // One continuous bar across all pages, introduction included.
+    private View bar(int step, int total) {
         LinearLayout track = new LinearLayout(this);
         track.setBackground(round(surface, 3));
         track.setWeightSum(total);
         View fill = new View(this);
         fill.setBackground(round(accent, 3));
         track.addView(fill, new LinearLayout.LayoutParams(0, -1, step));
-        header.addView(track, new LinearLayout.LayoutParams(-1, dp(6)));
-    }
-
-    @Override protected void bindHostFooter(LinearLayout footer, int index) {
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView back = text(getString(R.string.setup_back), 15, ink, true);
-        back.setGravity(Gravity.CENTER);
-        back.setOnClickListener(v -> goToPage(pageIndex() - 1));
-        row.addView(back, new LinearLayout.LayoutParams(dp(88), dp(56)));
-        boolean last = index == PAGES - 1;
-        TextView next = text(getString(last ? R.string.setup_start : R.string.setup_continue), 16, onAccent, true);
-        next.setGravity(Gravity.CENTER);
-        next.setBackground(round(accent, 28));
-        next.setOnClickListener(v -> nextPage());
-        row.addView(next, new LinearLayout.LayoutParams(0, dp(56), 1f));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(56));
-        p.topMargin = dp(10);
-        footer.addView(row, p);
+        track.setContentDescription(getString(R.string.setup_step, step, total));
+        return track;
     }
 
     /** Morph transition: each setup page shrinks and fades as it leaves. */
