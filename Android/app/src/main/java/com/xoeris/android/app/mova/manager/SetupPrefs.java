@@ -3,24 +3,20 @@ package com.xoeris.android.app.mova.manager;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** Answers from the first-run setup. Everything stays in the app's private preferences. */
+/** Answers from the onboarding setup pages. Everything stays in the app's private preferences. */
 public final class SetupPrefs {
     private static final String PREFS = "mova_prefs";
-    public static final String KEY_DONE = "setup_done";
     public static final String KEY_NAME = "setup_name";
     public static final String KEY_SOURCE = "setup_source";
     public static final String KEY_AREAS = "setup_areas";
     public static final String KEY_ROUTINES = "setup_routines";
+    public static final String KEY_ROUTINE_TIME = "setup_routine_time";
     public static final String KEY_FOCUS_MINUTES = "setup_focus_minutes";
 
     private SetupPrefs() { }
 
     public static SharedPreferences get(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-    }
-
-    public static boolean isDone(Context context) {
-        return get(context).getBoolean(KEY_DONE, false);
     }
 
     public static int focusMinutes(Context context) {
