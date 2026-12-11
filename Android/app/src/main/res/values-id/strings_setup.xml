@@ -64,6 +64,8 @@
     <string name="setup_ready_title">Kamu sudah siap</string>
     <string name="setup_ready_title_name">Kamu sudah siap, %1$s</string>
     <string name="setup_ready_sub">Satu langkah kecil setiap kali. Semua bisa diubah nanti.</string>
+    <string name="setup_hello">Halo</string>
+    <string name="setup_hello_name">Halo, %1$s</string>
     <string name="setup_summary_areas">Fokus bantuan</string>
     <string name="setup_summary_routines">Rutinitas harian</string>
     <string name="setup_summary_focus">Timer fokus</string>

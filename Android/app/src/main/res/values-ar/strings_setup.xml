@@ -64,6 +64,8 @@
     <string name="setup_ready_title">أنت جاهز</string>
     <string name="setup_ready_title_name">أنت جاهز يا %1$s</string>
     <string name="setup_ready_sub">خطوة صغيرة في كل مرة. يمكنك تغيير كل شيء لاحقاً.</string>
+    <string name="setup_hello">أهلاً</string>
+    <string name="setup_hello_name">أهلاً يا %1$s</string>
     <string name="setup_summary_areas">المساعدة في</string>
     <string name="setup_summary_routines">العادات اليومية</string>
     <string name="setup_summary_focus">مؤقّت التركيز</string>

@@ -64,6 +64,8 @@
     <string name="setup_ready_title">Всё готово</string>
     <string name="setup_ready_title_name">Всё готово, %1$s</string>
     <string name="setup_ready_sub">Шаг за шагом. Всё можно изменить позже.</string>
+    <string name="setup_hello">Привет</string>
+    <string name="setup_hello_name">Привет, %1$s</string>
     <string name="setup_summary_areas">Помощь с</string>
     <string name="setup_summary_routines">Ежедневные привычки</string>
     <string name="setup_summary_focus">Таймер фокуса</string>

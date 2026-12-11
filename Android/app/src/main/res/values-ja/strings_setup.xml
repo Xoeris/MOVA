@@ -64,6 +64,8 @@
     <string name="setup_ready_title">準備ができました</string>
     <string name="setup_ready_title_name">準備ができました、%1$sさん</string>
     <string name="setup_ready_sub">少しずつで大丈夫。あとですべて変更できます。</string>
+    <string name="setup_hello">こんにちは</string>
+    <string name="setup_hello_name">こんにちは、%1$sさん</string>
     <string name="setup_summary_areas">サポート</string>
     <string name="setup_summary_routines">毎日の習慣</string>
     <string name="setup_summary_focus">集中タイマー</string>

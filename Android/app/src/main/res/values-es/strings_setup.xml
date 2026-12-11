@@ -64,6 +64,8 @@
     <string name="setup_ready_title">Todo listo</string>
     <string name="setup_ready_title_name">Todo listo, %1$s</string>
     <string name="setup_ready_sub">Un paso pequeño cada vez. Podrás cambiarlo todo después.</string>
+    <string name="setup_hello">Hola</string>
+    <string name="setup_hello_name">Hola, %1$s</string>
     <string name="setup_summary_areas">Ayuda con</string>
     <string name="setup_summary_routines">Rutinas diarias</string>
     <string name="setup_summary_focus">Temporizador</string>

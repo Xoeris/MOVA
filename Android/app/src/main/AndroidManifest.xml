@@ -49,11 +49,11 @@
             android:launchMode="singleTask"
             android:theme="@style/Theme.Mova" />
 
-        <!-- First-run setup questions -->
+        <!-- Onboarding: introduction and first-run setup -->
         <activity
-            android:name=".activity.MovaSetupActivity"
+            android:name=".activity.MovaOnboardingActivity"
             android:exported="false"
-            android:theme="@style/Theme.Mova"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Account Management Activity -->

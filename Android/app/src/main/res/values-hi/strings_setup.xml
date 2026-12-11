@@ -64,6 +64,8 @@
     <string name="setup_ready_title">आप तैयार हैं</string>
     <string name="setup_ready_title_name">आप तैयार हैं, %1$s</string>
     <string name="setup_ready_sub">एक बार में एक छोटा कदम। बाद में सब बदल सकते हैं।</string>
+    <string name="setup_hello">नमस्ते</string>
+    <string name="setup_hello_name">नमस्ते, %1$s</string>
     <string name="setup_summary_areas">मदद</string>
     <string name="setup_summary_routines">रोज़ की दिनचर्या</string>
     <string name="setup_summary_focus">फ़ोकस टाइमर</string>
