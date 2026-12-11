@@ -49,6 +49,13 @@
             android:launchMode="singleTask"
             android:theme="@style/Theme.Mova" />
 
+        <!-- Onboarding: introduction and first-run setup -->
+        <activity
+            android:name=".activity.MovaOnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Account Management Activity -->
         <activity
             android:name=".activity.AccountManagementActivity"

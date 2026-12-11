@@ -149,7 +149,7 @@ public class DashboardFragment extends FrameLayout {
         avatarFrame.setBackground(avatarBg);
 
         android.content.SharedPreferences prefs = scene.getSharedPreferences("mova_prefs", android.content.Context.MODE_PRIVATE);
-        String savedName = prefs.getString("user_display_name", "Jackson Ruth");
+        String savedName = com.xoeris.android.app.mova.manager.SetupPrefs.displayName(scene, "Friend");
 
         TextView avatarText = new TextView(scene);
         avatarText.setText(getInitials(savedName));

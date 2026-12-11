@@ -119,8 +119,10 @@ public class SplashActivity extends BaseActivity {
 
     private void proceedToNextActivity() {
         // Show the onboarding flow before the shared login on each launch.
-        startActivity(xime.ui.onboarding.XoerisOnboardingActivity.intent(
-                SplashActivity.this, MoodScanActivity.class, "MOVA"));
+        // MOVA's onboarding adds its setup pages after the introduction the first time.
+        startActivity(xime.ui.onboarding.XoerisOnboardingActivity
+                .intent(this, MoodScanActivity.class, "MOVA")
+                .setClass(this, MovaOnboardingActivity.class));
         finish();
     }
 }

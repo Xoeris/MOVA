@@ -90,6 +90,9 @@ public class TimerView extends FrameLayout {
         this.cardSurfaceHigh = themeManager.getCardHighColor(activity);
         this.glassTint = themeManager.getGlassTint(activity);
 
+        timerTotalMs = com.xoeris.android.app.mova.manager.SetupPrefs.focusMinutes(activity) * 60 * 1000L;
+        timerRemainingMs = timerTotalMs;
+
         initUI();
         loadQuests();
     }
@@ -161,7 +164,7 @@ public class TimerView extends FrameLayout {
         displayContent.setPadding(48, 48, 48, 48);
 
         timerDisplay = new TextView(activity);
-        timerDisplay.setText("25:00");
+        timerDisplay.setText(String.format("%02d:00", timerTotalMs / 60000));
         timerDisplay.setTextSize(54f);
         timerDisplay.setTextColor(primaryColor);
         timerDisplay.setTypeface(null, Typeface.BOLD);
