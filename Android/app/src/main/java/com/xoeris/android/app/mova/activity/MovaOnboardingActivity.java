@@ -244,20 +244,17 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
 
     /** These two can only be switched on in system settings, so say why before going there. */
     private void explain(int title, int message, String action) {
-        xime.ui.dialog.BlurPopup.show(new android.app.AlertDialog.Builder(this)
-                .setTitle(title)
-                .setMessage(message)
-                .setCancelable(false)
-                .setPositiveButton(R.string.setup_turn_on, (d, w) -> {
+        // The same popup as the rest of MOVA, so it follows the Crystal or Glass blur style.
+        xime.ui.dialog.PopupDialog.showChoice(this, getString(title), getString(message),
+                getString(R.string.setup_turn_on), () -> {
                     try {
                         startActivity(new Intent(action, Uri.parse("package:" + getPackageName())));
                         waitingForSettings = true;
                     } catch (android.content.ActivityNotFoundException e) {
                         nextPrompt();
                     }
-                })
-                .setNegativeButton(R.string.setup_not_now, (d, w) -> nextPrompt())
-                .create());
+                },
+                getString(R.string.setup_not_now), this::nextPrompt);
     }
 
     @Override protected int hostPageCount() {
