@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">每日习惯</string>
     <string name="setup_summary_focus">专注计时</string>
     <string name="setup_summary_checkin">心情打卡</string>
+    <string name="setup_alarm_title">准时提醒</string>
+    <string name="setup_alarm_sub">让 MOVA 在你选择的准确时间提醒你。</string>
+    <string name="setup_not_now">暂不</string>
 </resources>

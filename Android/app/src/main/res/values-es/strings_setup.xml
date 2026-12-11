@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">Rutinas diarias</string>
     <string name="setup_summary_focus">Temporizador</string>
     <string name="setup_summary_checkin">Revisión del ánimo</string>
+    <string name="setup_alarm_title">Recordatorios puntuales</string>
+    <string name="setup_alarm_sub">Permite que MOVA te avise a la hora exacta que elijas.</string>
+    <string name="setup_not_now">Ahora no</string>
 </resources>

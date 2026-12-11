@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">Routine quotidiane</string>
     <string name="setup_summary_focus">Timer</string>
     <string name="setup_summary_checkin">Check-in dell’umore</string>
+    <string name="setup_alarm_title">Promemoria puntuali</string>
+    <string name="setup_alarm_sub">Permette a MOVA di avvisarti all’ora esatta che scegli.</string>
+    <string name="setup_not_now">Non ora</string>
 </resources>

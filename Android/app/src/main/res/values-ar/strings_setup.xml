@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">العادات اليومية</string>
     <string name="setup_summary_focus">مؤقّت التركيز</string>
     <string name="setup_summary_checkin">متابعة المزاج</string>
+    <string name="setup_alarm_title">تذكيرات في موعدها</string>
+    <string name="setup_alarm_sub">يتيح لـ MOVA تذكيرك في الوقت الذي تختاره بالضبط.</string>
+    <string name="setup_not_now">ليس الآن</string>
 </resources>

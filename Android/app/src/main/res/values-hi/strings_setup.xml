@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">रोज़ की दिनचर्या</string>
     <string name="setup_summary_focus">फ़ोकस टाइमर</string>
     <string name="setup_summary_checkin">मूड चेक-इन</string>
+    <string name="setup_alarm_title">समय पर रिमाइंडर</string>
+    <string name="setup_alarm_sub">इससे MOVA आपको आपके चुने हुए सही समय पर याद दिला सकता है।</string>
+    <string name="setup_not_now">अभी नहीं</string>
 </resources>

@@ -131,6 +131,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
         putSet(out, "routineTime", routineTime);
         putSet(out, "focus", focus);
         putSet(out, "checkin", checkin);
+        putSet(out, "asked", asked);
     }
 
     private void restore(Bundle state) {
@@ -141,6 +142,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
         readSet(state, "routineTime", routineTime);
         readSet(state, "focus", focus);
         readSet(state, "checkin", checkin);
+        readSet(state, "asked", asked);
     }
 
     private static void putSet(Bundle out, String key, Set<Integer> set) {
@@ -154,12 +156,21 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (waitingForSettings) {
+            waitingForSettings = false;
+            getWindow().getDecorView().post(this::nextPrompt);
+        }
         // The user may be coming back from a system settings screen.
         fillNotifications();
     }
 
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
+        if (request == REQUEST_PROMPT) {
+            fillNotifications();
+            nextPrompt();
+            return;
+        }
         if (request != REQUEST_NOTIFICATIONS) return;
         if (results.length > 0 && results[0] != PackageManager.PERMISSION_GRANTED) openNotificationSettings();
         fillNotifications();
@@ -171,6 +182,83 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
     }
 
     // ------------------------------------------------------------------ XIME hooks
+
+    // ------------------------------------------------------------------ permission prompts
+
+    private static final int PROMPT_CAMERA = 0, PROMPT_NOTIFICATIONS = 1, PROMPT_OVERLAY = 2, PROMPT_ALARMS = 3;
+    private static final int REQUEST_PROMPT = 42;
+    private final Set<Integer> asked = new java.util.LinkedHashSet<>();
+    private final java.util.ArrayDeque<Integer> prompts = new java.util.ArrayDeque<>();
+    private boolean prompting, waitingForSettings;
+    private Runnable afterPrompts;
+
+    /** Skipping still asks for whatever has not been asked yet, then leaves. */
+    @Override protected void onBeforeFinish(Runnable proceed) {
+        afterPrompts = proceed;
+        ask(PROMPT_CAMERA, PROMPT_NOTIFICATIONS, PROMPT_OVERLAY, PROMPT_ALARMS);
+    }
+
+    private void ask(int... wanted) {
+        for (int prompt : wanted) {
+            if (asked.add(prompt)) prompts.add(prompt);
+        }
+        if (!prompting) nextPrompt();
+    }
+
+    private void nextPrompt() {
+        Integer prompt = prompts.poll();
+        while (prompt != null && granted(prompt)) prompt = prompts.poll();
+        prompting = prompt != null;
+        if (prompt == null) {
+            Runnable then = afterPrompts;
+            afterPrompts = null;
+            if (then != null) then.run();
+            return;
+        }
+        hideKeyboard();
+        if (prompt == PROMPT_CAMERA) {
+            requestPermissions(new String[] {Manifest.permission.CAMERA}, REQUEST_PROMPT);
+        } else if (prompt == PROMPT_NOTIFICATIONS) {
+            requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, REQUEST_PROMPT);
+        } else if (prompt == PROMPT_OVERLAY) {
+            explain(R.string.setup_notify_overlay, R.string.setup_notify_overlay_sub,
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION);
+        } else {
+            explain(R.string.setup_alarm_title, R.string.setup_alarm_sub,
+                    Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+        }
+    }
+
+    private boolean granted(int prompt) {
+        if (prompt == PROMPT_CAMERA) {
+            return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
+        }
+        if (prompt == PROMPT_NOTIFICATIONS) {
+            return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                    || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        }
+        if (prompt == PROMPT_OVERLAY) return Settings.canDrawOverlays(this);
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+                || getSystemService(android.app.AlarmManager.class).canScheduleExactAlarms();
+    }
+
+    /** These two can only be switched on in system settings, so say why before going there. */
+    private void explain(int title, int message, String action) {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setCancelable(false)
+                .setPositiveButton(R.string.setup_turn_on, (d, w) -> {
+                    try {
+                        startActivity(new Intent(action, Uri.parse("package:" + getPackageName())));
+                        waitingForSettings = true;
+                    } catch (android.content.ActivityNotFoundException e) {
+                        nextPrompt();
+                    }
+                })
+                .setNegativeButton(R.string.setup_not_now, (d, w) -> nextPrompt())
+                .show();
+    }
 
     @Override protected int hostPageCount() {
         return PAGES;
@@ -243,6 +331,9 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
         if (index != 0) hideKeyboard();
         if (index == PAGE_NOTIFICATIONS) fillNotifications();
         if (index == PAGES - 1) fillSummary();
+        // Each permission is asked once the user has moved past the page that explains it.
+        if (index >= PAGE_NOTIFICATIONS) ask(PROMPT_CAMERA);
+        if (index > PAGE_NOTIFICATIONS) ask(PROMPT_NOTIFICATIONS, PROMPT_OVERLAY, PROMPT_ALARMS);
         enter(pages[index]);
 
         int total = totalPageCount();

@@ -70,4 +70,7 @@
     <string name="setup_summary_routines">Tägliche Routinen</string>
     <string name="setup_summary_focus">Fokus-Timer</string>
     <string name="setup_summary_checkin">Stimmungs-Check-ins</string>
+    <string name="setup_alarm_title">Pünktliche Erinnerungen</string>
+    <string name="setup_alarm_sub">So erinnert dich MOVA genau zur gewählten Zeit.</string>
+    <string name="setup_not_now">Jetzt nicht</string>
 </resources>
