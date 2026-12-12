@@ -43,7 +43,7 @@
         android:layout_height="56dp"
         android:contentDescription="Account profile"
         android:elevation="2dp"
-        app:xoerisSideHeaderIcon="@drawable/ic_person"
+        app:xoerisSideHeaderIcon="@drawable/ic_mova_profile"
         app:xoerisSideHeaderIconPadding="4dp"
         app:xoerisSideHeaderSide="right" />
 
