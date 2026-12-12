@@ -1848,7 +1848,7 @@ public class DashboardView extends FrameLayout {
         LinearLayout summaryRow = new LinearLayout(activity);
         summaryRow.setOrientation(LinearLayout.HORIZONTAL);
         summaryRow.addView(createInsightMetric("Tasks Today", R.drawable.ic_mova_task_clock, Color.parseColor("#E58A38"), 0), insightMetricLp(true));
-        summaryRow.addView(createInsightMetric("Active Tasks", R.drawable.ic_mova_bolt, accentSecondary, 1), insightMetricLp(false));
+        summaryRow.addView(createInsightMetric("Active Tasks", R.drawable.ic_mova_task_one, accentSecondary, 1), insightMetricLp(false));
         section.addView(summaryRow);
 
         LinearLayout.LayoutParams remindersLp = new LinearLayout.LayoutParams(
