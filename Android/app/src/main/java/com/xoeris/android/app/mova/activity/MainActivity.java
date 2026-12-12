@@ -324,7 +324,7 @@ public class MainActivity extends BaseActivity {
         } else {
             Glide.with(this).clear(sideHeaderMenu.getIconView());
             sideHeaderMenu.setIconPadding(Math.round(8 * getResources().getDisplayMetrics().density));
-            sideHeaderMenu.setImageResource(R.drawable.ic_person);
+            sideHeaderMenu.setImageResource(R.drawable.ic_mova_profile);
         }
     }
 
