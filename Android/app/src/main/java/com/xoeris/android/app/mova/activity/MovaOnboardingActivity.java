@@ -456,7 +456,7 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
                 break;
             case 3: // Back link and a small pill
                 row.addView(link(back), weighted());
-                row.addView(button(go + "  →", accent, onAccent, next),
+                row.addView(chevronAfter(button(go, accent, onAccent, next), onAccent),
                         new LinearLayout.LayoutParams(dp(160), dp(48)));
                 break;
             case 4: // large centred circle with Back underneath
@@ -516,11 +516,32 @@ public class MovaOnboardingActivity extends XoerisOnboardingActivity {
         return view;
     }
 
-    private TextView circle(String arrow, int background, int foreground, View.OnClickListener click, int describe) {
-        TextView view = button(arrow, 0, foreground, click);
-        view.setTextSize(22);
+    /** A round button holding MOVA's chevron: pointing right for "next", turned round for "back". */
+    private View circle(String arrow, int background, int foreground, View.OnClickListener click, int describe) {
+        android.widget.FrameLayout view = new android.widget.FrameLayout(this);
         view.setBackground(oval(background));
         view.setContentDescription(getString(describe));
+        view.setOnClickListener(click);
+        android.widget.ImageView icon = new android.widget.ImageView(this);
+        icon.setImageResource(R.drawable.ic_mova_chevron);
+        icon.setColorFilter(foreground);
+        icon.setRotation("\u2190".equals(arrow) ? 180f : 0f);
+        icon.setPadding(dp(14), dp(14), dp(14), dp(14));
+        view.addView(icon, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        return view;
+    }
+
+    /** Puts the chevron after a button's label. */
+    private TextView chevronAfter(TextView view, int color) {
+        android.graphics.drawable.Drawable chevron = getDrawable(R.drawable.ic_mova_chevron).mutate();
+        chevron.setTint(color);
+        chevron.setBounds(0, 0, dp(18), dp(18));
+        // An inline image sits right after the label; compound drawables would stick to the button's edge.
+        android.text.SpannableStringBuilder label = new android.text.SpannableStringBuilder(view.getText());
+        label.append("  ");
+        label.setSpan(new android.text.style.ImageSpan(chevron, android.text.style.ImageSpan.ALIGN_BOTTOM),
+                label.length() - 1, label.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        view.setText(label);
         return view;
     }
 
